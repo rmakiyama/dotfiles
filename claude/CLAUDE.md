@@ -115,3 +115,9 @@ Cons:
 - CIの実行時間が伸びやすい。変更のないパッケージまでテストが走るため
 - リポジトリの権限をパッケージ単位で分けにくい。
 ```
+
+## Pull Request
+
+- Claude Projectsのスレッドから作るPRの説明に、「Requested by <名前> · project thread」の行を入れない
+  - 既存のPRを編集するときも、この行があれば消す
+  - 表示されないHTMLコメントの attribution 行は残してよい
