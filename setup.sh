@@ -86,6 +86,19 @@ fi
 if command -v mise &> /dev/null; then
     MISE="$(command -v mise)"
     log_success "mise is already installed"
+
+    # mise refuses to load a config whose min_version is newer than itself
+    mise_required="$(sed -n 's/^min_version = "\(.*\)"$/\1/p' "$DOTFILES_ROOT/mise/dotfiles.toml")"
+    mise_current="$("$MISE" --version 2>/dev/null | grep -m1 -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)"
+    if [[ "$(printf '%s\n' "$mise_required" "$mise_current" | sort -V | head -n1)" != "$mise_required" ]]; then
+        log_info "Updating mise ${mise_current:-(unknown version)} (needs $mise_required or later)..."
+        if [[ "$MISE" == "$(brew --prefix)/bin/mise" ]]; then
+            brew upgrade mise
+        else
+            "$MISE" self-update --yes
+        fi
+        log_success "mise updated"
+    fi
 else
     log_info "Installing mise..."
     curl -fsSL https://mise.run | sh
@@ -111,6 +124,13 @@ if [[ -f "$DOTFILES_ROOT/mise/$PROFILE.toml" ]]; then
     link_mise_config "$DOTFILES_ROOT/mise/$PROFILE.toml" "$HOME/.config/mise/config.$PROFILE.toml"
 else
     log_warning "mise/$PROFILE.toml does not exist yet. Only the shared config is applied."
+fi
+
+# Without ~/.gitconfig, git config --global writes user.email and the like into git/config
+# in this repository, through the ~/.config/git/config link
+if [[ ! -e "$HOME/.gitconfig" ]]; then
+    touch "$HOME/.gitconfig"
+    log_success "Created an empty ~/.gitconfig for the settings of this Mac"
 fi
 
 # Apply packages, tools, login shell and dotfiles
