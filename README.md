@@ -23,11 +23,19 @@ cd ~/dev/dotfiles
 ./setup.sh personal   # or: ./setup.sh work
 ```
 
+On a new Mac, set who you are in Git after that:
+
+```bash
+git config --global user.name "<name>"
+git config --global user.email "<email>"
+```
+
 ## What the setup script does
 
 1. Installs Homebrew and mise (if not present), and updates mise if it is older than `min_version` in `mise/dotfiles.toml`
 2. Links the mise config files and selects the profile (see below)
-3. Runs `mise bootstrap`, which applies `mise/dotfiles.toml`:
+3. Creates an empty `~/.gitconfig` (if not present), so that `git config --global` writes there and not into `git/config` in this repository
+4. Runs `mise bootstrap`, which applies `mise/dotfiles.toml`:
    - installs the packages in `[bootstrap.packages]` and the tools in `[tools]`
    - sets fish as the login shell
    - applies the macOS settings (Dock, Finder, keyboard, trackpad, screenshots)

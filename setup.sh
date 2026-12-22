@@ -126,6 +126,13 @@ else
     log_warning "mise/$PROFILE.toml does not exist yet. Only the shared config is applied."
 fi
 
+# Without ~/.gitconfig, git config --global writes user.email and the like into git/config
+# in this repository, through the ~/.config/git/config link
+if [[ ! -e "$HOME/.gitconfig" ]]; then
+    touch "$HOME/.gitconfig"
+    log_success "Created an empty ~/.gitconfig for the settings of this Mac"
+fi
+
 # Apply packages, tools, login shell and dotfiles
 log_info "Running mise bootstrap..."
 "$MISE" bootstrap
