@@ -25,7 +25,7 @@ cd ~/dev/dotfiles
 
 ## What the setup script does
 
-1. Installs Homebrew and mise (if not present)
+1. Installs Homebrew and mise (if not present), and updates mise if it is older than `min_version` in `mise/dotfiles.toml`
 2. Links the mise config files and selects the profile (see below)
 3. Runs `mise bootstrap`, which applies `mise/dotfiles.toml`:
    - installs the packages in `[bootstrap.packages]` and the tools in `[tools]`
